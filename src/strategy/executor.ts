@@ -1,6 +1,4 @@
 /*
- * Portions of this file are derived from Aetheria (https://github.com/venymlabs/aetheria),
- * Copyright Venym Labs, licensed under the Apache License, Version 2.0.
  * See NOTICE and licenses/APACHE-2.0.txt. Modified for RetifyOS: NEW in this
  * repo. Aetheria's strategy runner called an engine-level `swap()` that owned
  * quoting and execution; RetifyOS has no such engine, so this is the adapter that

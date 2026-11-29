@@ -10,7 +10,6 @@ An infrastructure layer for autonomous AI agents: persistent memory, capability-
 [![Node](https://img.shields.io/badge/node-%E2%89%A522-black.svg)](#installation)
 [![Build: verify](https://img.shields.io/badge/build-verify-lightgrey.svg)](#development)
 
-<sub>Built by <a href="https://github.com/RetifyOS">RetifyOS</a></sub>
 
 </div>
 
@@ -520,5 +519,4 @@ RetifyOS is honest about the line between what ships and what is only designed:
 RetifyOS is open source under the [MIT License](LICENSE).
 
 <div align="center">
-<sub>Built by <a href="https://github.com/RetifyOS">RetifyOS</a></sub>
 </div>

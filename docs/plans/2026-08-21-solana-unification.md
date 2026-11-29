@@ -1,7 +1,7 @@
 # RetifyOS — Solana unification
 
 **Decided 2026-08-21.** RetifyOS becomes a Solana-only autonomous trading agent OS.
-The Robinhood Chain / EVM path is retired. `venymlabs/aetheria` is absorbed and
+The Robinhood Chain / EVM path is retired. `aetheria` is absorbed and
 archived. One codebase, one kernel, one story.
 
 This plan supersedes `docs/INTEGRATION-CHECKLIST.md`, which is a pre-build audit
@@ -119,7 +119,7 @@ without benefit.
 5. Port `perps`, `pools`, `web`.
 6. Delete the EVM modules and drop `viem`, once nothing imports them.
 7. Rewrite the affected tests, deploy assertions, and docs.
-8. Archive `venymlabs/aetheria` with a README pointing here.
+8. Archive `aetheria` with a README pointing here.
 
 Step 6 comes late deliberately: keeping the EVM path importable until the Solana
 path is proven means the tree stays buildable throughout.

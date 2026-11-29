@@ -98,7 +98,7 @@ including upstream, so the `∅` in the guard ledger falls back by design.
 
 `src/kernel/`, `src/vault/`, `src/chains/solana/`, `src/perps/` and `src/pools/`
 incorporate source derived from
-**Aetheria** (<https://github.com/venymlabs/aetheria>), Copyright 2026 Venym Labs,
+**Aetheria**,
 licensed under the Apache License, Version 2.0.
 
 - The full license text ships at `licenses/APACHE-2.0.txt`.
