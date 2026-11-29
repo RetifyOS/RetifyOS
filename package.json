@@ -98,11 +98,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/venymlabs/RetifyOS.git"
+    "url": "git+https://github.com/RetifyOS/RetifyOS.git"
   },
-  "homepage": "https://github.com/venymlabs/RetifyOS#readme",
+  "homepage": "https://github.com/RetifyOS/RetifyOS#readme",
   "bugs": {
-    "url": "https://github.com/venymlabs/RetifyOS/issues"
+    "url": "https://github.com/RetifyOS/RetifyOS/issues"
   },
   "keywords": [
     "RetifyOS",
@@ -113,5 +113,5 @@
     "solana",
     "signer"
   ],
-  "author": "Venym Labs"
+  "author": "RetifyOS"
 }

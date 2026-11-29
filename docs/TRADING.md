@@ -7,7 +7,7 @@
 Requires Node.js 22+, npm, a Solana mainnet-beta RPC, and a dedicated Unix account.
 
 ```bash
-git clone https://github.com/venymlabs/RetifyOS.git RetifyOS
+git clone https://github.com/RetifyOS/RetifyOS.git RetifyOS
 cd RetifyOS
 npm ci
 npm run verify
