@@ -1076,3 +1076,20 @@ export class UnixSignerClient implements IsolatedSigner {
     return v as unknown as SignerResultResponse;
   }
 }
+
+export {
+  ConditionalOrderService,
+  ConditionalOrderStore,
+  WeeklyAllowanceStore,
+  utcWeekStart,
+} from "./automation.js";
+export type {
+  AllowanceReservation,
+  BudgetValuationEvidence,
+  ConditionalOrder,
+  ConditionalOrderStatus,
+  ConditionalTradingPort,
+  NewConditionalOrder,
+  PriceObservation,
+  WeeklyAllowance,
+} from "./automation.js";
