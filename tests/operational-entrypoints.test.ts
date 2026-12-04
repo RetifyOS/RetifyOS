@@ -77,13 +77,13 @@ describe("operational package entrypoints", () => {
     const env = await envFor();
     const { stdout: version } = await exec(
       process.execPath,
-      [join(process.cwd(), "dist/bin/robinhood-agent-os.js"), "--version"],
+      [join(process.cwd(), "dist/bin/retifyos.js"), "--version"],
       { env },
     );
     expect(version.trim()).toBe("0.1.0");
     const { stdout } = await exec(
       process.execPath,
-      [join(process.cwd(), "dist/bin/robinhood-agent-os.js"), "status"],
+      [join(process.cwd(), "dist/bin/retifyos.js"), "status"],
       { env: { ...env, RAOS_API_URL: "data:application/json,%7B%7D" } },
     ).catch((e: any) => e);
     expect(stdout).toContain("ok");

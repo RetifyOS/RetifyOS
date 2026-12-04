@@ -37,7 +37,7 @@ export function createServer(o: ServerOptions): FastifyInstance {
     r.type("text/plain").send(`raos_ready ${(await o.ready()) ? 1 : 0}\n`),
   );
   app.get("/version", async () => ({
-    name: "robinhood-agent-os",
+    name: "retifyos",
     version,
     build,
     node: process.version,

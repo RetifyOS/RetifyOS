@@ -19,7 +19,7 @@ const execFileAsync = (
       : opts,
   );
 import { createServer } from "../src/server.js";
-import { resolveInputArgument } from "../src/bin/robinhood-agent-os.js";
+import { resolveInputArgument } from "../src/bin/retifyos.js";
 import {
   TelegramRunner,
   type TelegramOffsetStore,
@@ -86,16 +86,16 @@ describe("package shipping contract", () => {
       await readFile(join(process.cwd(), "package.json"), "utf8"),
     );
     expect(pkg).toMatchObject({
-      name: "robinhood-agent-os",
+      name: "retifyos",
       version: "0.1.0",
       license: "MIT",
       private: false,
-      bin: { raos: "dist/bin/robinhood-agent-os.js" },
+      bin: { raos: "dist/bin/retifyos.js" },
       files: expect.arrayContaining(["dist", "README.md", "LICENSE"]),
     });
     expect(pkg.scripts.start).toBe("node dist/server.js");
     expect(pkg.scripts.dev).toContain("dist/server.js");
-    expect(pkg.scripts.cli).toBe("node dist/bin/robinhood-agent-os.js");
+    expect(pkg.scripts.cli).toBe("node dist/bin/retifyos.js");
   });
   it("builds a packable executable CLI with matching version", async () => {
     const pkg = JSON.parse(
@@ -114,7 +114,7 @@ describe("package shipping contract", () => {
     expect(packed.files.map((x: { path: string }) => x.path)).toEqual(
       expect.arrayContaining([
         "dist/server.js",
-        "dist/bin/robinhood-agent-os.js",
+        "dist/bin/retifyos.js",
         "README.md",
         "LICENSE",
       ]),

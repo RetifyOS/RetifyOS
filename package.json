@@ -1,5 +1,5 @@
 {
-  "name": "robinhood-agent-os",
+  "name": "retifyos",
   "version": "0.1.0",
   "description": "The operating system for autonomous AI: a production-capable Solana agent runtime with policy controls and an isolated signer",
   "private": false,
@@ -7,7 +7,7 @@
   "type": "module",
   "packageManager": "npm@10.9.2",
   "bin": {
-    "raos": "dist/bin/robinhood-agent-os.js",
+    "raos": "dist/bin/retifyos.js",
     "raos-telegram": "dist/bin/telegram.js",
     "raos-signer": "dist/bin/signer.js",
     "raos-mcp": "dist/bin/mcp.js"
@@ -46,12 +46,12 @@
     "smoke:composition": "npm run build --silent && node dist/bin/smoke-composition.js",
     "start": "node dist/server.js",
     "dev": "npm run build --silent && node --watch dist/server.js",
-    "cli": "node dist/bin/robinhood-agent-os.js",
+    "cli": "node dist/bin/retifyos.js",
     "worker": "node dist/bin/worker.js",
     "telegram": "node dist/bin/telegram.js",
     "signer": "node dist/bin/signer.js",
-    "setup:trading": "node dist/bin/robinhood-agent-os.js setup",
-    "trading:reconcile": "node dist/bin/robinhood-agent-os.js trade reconcile",
+    "setup:trading": "node dist/bin/retifyos.js setup",
+    "trading:reconcile": "node dist/bin/retifyos.js trade reconcile",
     "dashboard:build": "npm --prefix web ci && npm --prefix web run build"
   },
   "overrides": {

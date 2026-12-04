@@ -105,7 +105,7 @@ describe("clone-to-trade deployment", () => {
   it("ships setup and reconcile operator scripts plus ordered hardened systemd units", async () => {
     const pkg = JSON.parse(await readFile("package.json", "utf8"));
     expect(pkg.scripts["setup:trading"]).toBe(
-      "node dist/bin/robinhood-agent-os.js setup",
+      "node dist/bin/retifyos.js setup",
     );
     expect(pkg.scripts["trading:reconcile"]).toContain("reconcile");
     const api = await readFile("deploy/systemd/raos-api.service", "utf8");
@@ -114,7 +114,7 @@ describe("clone-to-trade deployment", () => {
     expect(api).toContain(
       "After=network-online.target raos-migrate.service raos-signer.service",
     );
-    expect(signer).toContain("/opt/robinhood-agent-os/dist/bin/signer.js");
+    expect(signer).toContain("/opt/retifyos/dist/bin/signer.js");
     expect(signer).toContain("StateDirectory=raos-signer");
   });
   it("keeps API and signer environment files separate while readiness binds their identities", async () => {

@@ -17,7 +17,7 @@ async function local(args: string[]) {
   dirs.push(d);
   return exec(
     process.execPath,
-    [join(process.cwd(), "dist/bin/robinhood-agent-os.js"), ...args],
+    [join(process.cwd(), "dist/bin/retifyos.js"), ...args],
     { env: { ...process.env, DATA_DIR: d, NODE_ENV: "test" } },
   );
 }

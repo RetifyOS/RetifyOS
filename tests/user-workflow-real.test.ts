@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createUserWorkflow } from "../src/cli/user-workflow.js";
-import { createRemoteServices } from "../src/bin/robinhood-agent-os.js";
+import { createRemoteServices } from "../src/bin/retifyos.js";
 import { posixPermissions } from "./helpers.js";
 import {
   COMPUTE_BUDGET_PROGRAM,
