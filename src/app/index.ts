@@ -1,3 +1,4 @@
+import { registerRobinhood } from "../tools/robinhood.js";
 import { CLUSTER_FOR_NETWORK, type AppConfig } from "../config/index.js";
 import type { ModelProvider } from "../agent/runtime/index.js";
 import { AgentRuntime } from "../agent/runtime/index.js";
@@ -1053,6 +1054,8 @@ export function createApplication(
     market: { ...composed.market, ...overrides.tools?.market },
     ...(venues ? { venues: venues.mounts } : {}),
   });
+  if (config.robinhoodNetwork && config.robinhoodNetwork !== "off")
+    registerRobinhood(registry, config.robinhoodNetwork, overrides.rpcFetch);
   const tc = createTradingComposition(config, overrides.rpcFetch);
   if (tc) registerTradingTools(registry, tc.trading);
   const capabilities = [
