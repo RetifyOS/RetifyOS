@@ -15,6 +15,7 @@ const ICONS: Record<ViewId, (p: { readonly size?: number }) => ReactNode> = {
   activity: IconPulse,
   strategies: IconLoop,
   signals: IconWave,
+  networks: IconLoop,
 };
 
 const PHASE_LABEL: Record<string, string> = {
@@ -79,9 +80,10 @@ export function Rail({ view, snap }: { readonly view: ViewId; readonly snap: Das
       </div>
 
       <div className="rail-foot">
+        {view==='networks'? <><span className="mono-xs">Robinhood Chain</span><span className="mono-xs">Public RPC · Read only</span></>:<>
         <span className="mono-xs">source · {source.label}</span>
         <span className="mono-xs">{snap?.system.network ?? '—'}</span>
-        <span className="mono-xs">{snap?.system.rpcLabel ?? '—'}</span>
+        <span className="mono-xs">{snap?.system.rpcLabel ?? '—'}</span></>}
       </div>
     </nav>
   );
