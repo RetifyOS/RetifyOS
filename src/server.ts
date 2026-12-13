@@ -286,6 +286,17 @@ export async function createStandaloneServer(
   // unconditionally and fails closed: with no API credential configured every
   // /api route — the approvals decision above all — answers 401.
   registerControlPlane(app, {
+    ...(config.robinhoodNetwork && config.robinhoodNetwork !== "off"
+      ? {
+          robinhood: {
+            network: config.robinhoodNetwork,
+            invoke: (input: unknown) =>
+              application.registry.invoke("market.robinhood", input, {
+                capabilities: [TRADING_CAPABILITIES.MARKET_DATA],
+              }),
+          },
+        }
+      : {}),
     runtime: {
       network: config.network,
       // HOST ONLY. RPC URLs routinely carry an API key in the path or query,
