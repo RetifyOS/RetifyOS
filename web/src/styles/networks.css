@@ -1,0 +1,129 @@
+.rh {
+  max-width: 1080px;
+  margin: auto;
+}
+.rh .rh-top,
+.rh-kinds {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.rh-top span,
+.rh dt {
+  font: 12px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+.rh h1 {
+  font-size: clamp(39px, 7vw, 98px);
+  letter-spacing: -0.065em;
+  line-height: 1;
+  margin: 35px 0 18px;
+  font-weight: 550;
+}
+.rh em {
+  font: italic 1.08em var(--serif);
+  color: var(--acid);
+}
+.rh p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--bone-2);
+  max-width: 68ch;
+  margin: 14px 0;
+}
+.rh-panel {
+  background: var(--ink-panel);
+  border: 1px solid var(--line);
+  padding: clamp(14px, 3vw, 32px);
+  margin-top: 28px;
+}
+.rh button,
+.rh a {
+  color: var(--acid);
+  cursor: pointer;
+  font: 13px var(--mono);
+  padding: 10px 8px;
+  min-height: 44px;
+  background: none;
+  border: none;
+}
+.rh a {
+  padding-inline: 0;
+}
+.rh button:hover {
+  background: var(--ink-raise);
+}
+.rh button[aria-pressed] {
+  color: var(--bone-2);
+  text-transform: capitalize;
+}
+.rh button[aria-pressed="true"] {
+  background: var(--acid-wash);
+  color: var(--acid);
+  box-shadow: inset 0 -2px var(--acid);
+}
+.rh .rh-kinds {
+  border-block: 1px solid var(--line);
+  margin: 20px 0;
+  justify-content: start;
+}
+.rh form {
+  margin-bottom: 22px;
+}
+.rh input {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  min-height: 48px;
+  font: 16px var(--mono);
+  background: var(--ink);
+  color: var(--bone);
+  border: 1px solid var(--line);
+  padding: 10px;
+}
+.rh .rh-submit,
+.rh .rh-submit:hover {
+  background: var(--acid);
+  color: var(--ink);
+  padding: 14px 20px;
+  font-weight: 600;
+}
+.rh button:disabled {
+  opacity: 0.65;
+}
+.rh dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rh dd {
+  font: 16px var(--mono);
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.rh [role="alert"] {
+  color: var(--hazard);
+}
+@media (max-width: 560px) {
+  .rh .rh-kinds {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .rh .rh-submit {
+    width: 100%;
+  }
+  .rh .rh-top span {
+    font-size: 11px;
+  }
+  .rh button {
+    font-size: 12px;
+  }
+}
