@@ -142,6 +142,10 @@ const SESSION_ATTEMPT_WINDOW_MS = 60_000;
 const SESSION_ATTEMPT_MAX = 10;
 
 export interface ControlPlaneOptions {
+  robinhood?: {
+    network: "mainnet" | "testnet";
+    invoke: (query: unknown) => Promise<import("../agent/types.js").ToolResult>;
+  };
   readonly runtime: ControlRuntime;
   readonly auth: ControlAuth | ControlAuthOptions;
   /** Directory holding the built dashboard. Defaults to `<package>/web/dist`. */
@@ -324,6 +328,38 @@ export function registerControlPlane(
   );
 
   // ── reads ─────────────────────────────────────────────────────────────────
+  app.post(`${prefix}/robinhood`, { bodyLimit: 1024 }, async (req, reply) => {
+    if (
+      !writable(req, reply) ||
+      !guard(req, reply, CONTROL_SCOPES.read) ||
+      !guard(req, reply, "tool:invoke")
+    )
+      return;
+    const adapter = options.robinhood;
+    if (!adapter)
+      return fail(
+        reply,
+        503,
+        "DISABLED",
+        "Set ROBINHOOD_NETWORK to testnet or mainnet.",
+      );
+    if (body(req).network !== adapter.network)
+      return fail(
+        reply,
+        409,
+        "NETWORK_MISMATCH",
+        "Select " + adapter.network + " on this server.",
+      );
+    const result = await adapter.invoke(body(req).query);
+    if (!result.ok)
+      return fail(
+        reply,
+        400,
+        "LOOKUP_FAILED",
+        "Check the public address or hash and try again.",
+      );
+    return reply.header("cache-control", "no-store").send(result.data);
+  });
   app.get(`${prefix}/snapshot`, async (req, reply) => {
     if (!guard(req, reply, CONTROL_SCOPES.read)) return;
     return reply
