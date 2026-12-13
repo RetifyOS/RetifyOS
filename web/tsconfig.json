@@ -19,7 +19,7 @@
     "declaration": false,
     "sourceMap": true,
     "noEmit": true,
-    "rootDir": "src",
+    "rootDir": "..",
     "types": ["vite/client"],
     "jsx": "react-jsx"
   },
