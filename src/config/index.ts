@@ -108,6 +108,7 @@ const schema = z
       .default("development"),
     DATA_DIR: z.string().min(1).optional(),
     XDG_STATE_HOME: z.string().optional(),
+    ROBINHOOD_NETWORK: z.enum(["off", "testnet", "mainnet"]).default("off"),
     NETWORK: z.enum(["testnet", "mainnet"]).default("testnet"),
     MAINNET_ENABLED: boolean.default("false"),
     MAINNET_ACKNOWLEDGE_RISK: z.string().optional(),
@@ -219,6 +220,7 @@ export interface LlmConfig {
 }
 export interface AppConfig {
   mode: "development" | "test" | "production";
+  robinhoodNetwork?: "off" | "testnet" | "mainnet";
   network: "testnet" | "mainnet";
   execution: "read-only" | "dry-run" | "live";
   host: string;
@@ -459,6 +461,7 @@ export function loadConfig(
   return {
     mode: e.NODE_ENV,
     network: e.NETWORK,
+    robinhoodNetwork: e.ROBINHOOD_NETWORK,
     execution: e.EXECUTION_MODE,
     host: e.HOST,
     port: e.PORT,
