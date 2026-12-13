@@ -1,3 +1,4 @@
+import { NetworksView } from './views/networks';
 import { useEffect, useState } from 'react';
 import { Intro, hasSeenIntro, markIntroSeen } from './components/intro';
 import { Empty } from './components/primitives';
@@ -15,6 +16,7 @@ import type { ViewId } from './state/router';
 
 function renderView(view: ViewId, snap: DashboardSnapshot) {
   switch (view) {
+    case 'networks': return <NetworksView />;
     case 'positions':
       return <PositionsView snap={snap} />;
     case 'approvals':
@@ -34,7 +36,7 @@ function renderView(view: ViewId, snap: DashboardSnapshot) {
 export function App() {
   const view = useRoute();
   const snap = useSnapshot();
-  const [intro, setIntro] = useState<boolean>(() => !hasSeenIntro());
+  const [intro, setIntro] = useState<boolean>(() => !hasSeenIntro() && !new URLSearchParams(location.search).has('embed'));
 
   useEffect(() => {
     const label = VIEWS.find((v) => v.id === view)?.label ?? 'Control';
@@ -54,7 +56,7 @@ export function App() {
         <Rail view={view} snap={snap} />
 
         <div className="main">
-          <SystemStrip snap={snap} onIntro={() => setIntro(true)} />
+          {view !== 'networks' && <SystemStrip snap={snap} onIntro={() => setIntro(true)} />}
           {snap ? (
             renderView(view, snap)
           ) : (
