@@ -1,3 +1,4 @@
+import { NetworkHistory } from './network-history';
 import { source } from '../data/source';
 import type { DashboardSnapshot } from '../data/types';
 import { ago, duration, fmtSignedPct, fmtUnits, fmtUsd, until } from '../lib/format';
@@ -109,6 +110,7 @@ export function OverviewView({ snap }: { readonly snap: DashboardSnapshot }) {
         </article>
       </div>
 
+      {import.meta.env.VITE_PUBLIC_HISTORY === "1" && <NetworkHistory compact />}
       <div className="grid g-2-1" style={{ marginTop: 14 }}>
         <Panel title="system control" meta="policy · read at the metal">
           <div className="stack">

@@ -1,0 +1,75 @@
+.rh-history {
+  margin: 20px 0;
+  border: 1px solid var(--line-2);
+  background:
+    linear-gradient(110deg, var(--acid-wash), transparent 48%), var(--ink-panel);
+  padding: clamp(16px, 2vw, 28px);
+}
+.rh-history-title,
+.rh-history a {
+  display: flex;
+  gap: 10px 22px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rh-history-title strong {
+  font: 550 23px var(--sans);
+  letter-spacing: -0.05em;
+}
+.rh-history-title span {
+  font: 11px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--acid);
+}
+.rh-history p {
+  color: var(--bone-2);
+  line-height: 1.5;
+  margin: 10px 0 14px;
+}
+.rh-history button,
+.rh-history a {
+  font: 13px var(--mono);
+  text-decoration: none;
+  color: var(--bone);
+  padding: 14px 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.rh-history a {
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+}
+.rh-history b,
+.rh-history button {
+  font-weight: 500;
+  color: var(--acid);
+}
+.rh-history button {
+  margin-left: auto;
+}
+.rh-history a:hover b,
+.rh-history button:hover {
+  text-decoration: underline;
+}
+@media (max-width: 660px) {
+  .rh-history-title {
+    gap: 7px;
+  }
+  .rh-history button {
+    margin: 0;
+    padding: 6px 0;
+  }
+  .rh-history-title span {
+    width: 100%;
+  }
+  .rh-history a {
+    display: grid;
+    gap: 7px;
+  }
+  .rh-history p {
+    font-size: 13px;
+  }
+}

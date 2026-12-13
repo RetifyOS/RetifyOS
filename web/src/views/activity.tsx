@@ -1,3 +1,4 @@
+import { NetworkHistory } from './network-history';
 import { useState } from 'react';
 import type { ActivityEntry, DashboardSnapshot } from '../data/types';
 import { ago, clockUtc, dateUtc, duration } from '../lib/format';
@@ -49,9 +50,10 @@ export function ActivityView({ snap }: { readonly snap: DashboardSnapshot }) {
         }
       />
 
+      {import.meta.env.VITE_PUBLIC_HISTORY === "1" && <NetworkHistory />}
       <div className="grid g-2-1">
         <Panel
-          title="event journal"
+          title={import.meta.env.VITE_PUBLIC_HISTORY === "1" ? "Sample agent journal" : "event journal"}
           meta={
             <span style={{ display: 'flex', gap: 12 }}>
               {FILTERS.map((f) => (
