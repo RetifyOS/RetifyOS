@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+!web/.env.production
+*.log
+*.sqlite*
+*.sock
+*.pem
+*.key
+*.token
+.DS_Store

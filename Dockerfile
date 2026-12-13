@@ -8,6 +8,7 @@ WORKDIR /web
 COPY web/package*.json ./
 RUN npm ci
 COPY web/ ./
+COPY src/chains/robinhood/ /src/chains/robinhood/
 # The daemon serves this bundle from its own origin, so the API base is
 # RELATIVE. `web/.env.production` sets the same value; this ARG exists so an
 # operator behind a path prefix can override it, and because a silently

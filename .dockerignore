@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!tsconfig*.json
+!src/
+!src/**
+!web/
+!web/**
+web/node_modules/
+web/dist/
+web/.env*
+!web/.env.production
+web/**/*.log

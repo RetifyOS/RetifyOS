@@ -2,30 +2,53 @@
 
 # RetifyOS
 
-**The Operating System for Autonomous AI**
+**An open-source runtime for AI agents on Solana and Robinhood Chain**
 
-An infrastructure layer for autonomous AI agents: persistent memory, capability-scoped tools, durable workers, event and market data, approval workflows, and a hardened execution boundary.
+[Website](https://retifyos.org/) · [Try the console](https://retifyos.org/console/?embed) · [Inspect Robinhood Chain](https://retifyos.org/console/?embed#/networks) · [Preorder Cloud](https://retifyos.org/pricing/#cloud)
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%E2%89%A522-black.svg)](#installation)
-[![Build: verify](https://img.shields.io/badge/build-verify-lightgrey.svg)](#development)
-
+[![MIT license](https://img.shields.io/badge/license-MIT-b6ff36?style=flat-square)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-22%2B-111611?style=flat-square)](#installation)
+[![Robinhood Chain](https://img.shields.io/badge/Robinhood%20Chain-read%20only-b6ff36?style=flat-square)](docs/ROBINHOOD.md)
 
 </div>
 
-<br>
+RetifyOS gives an agent persistent memory, scheduled jobs and tools with explicit permissions. Inspect a transaction, see which policy checks ran and decide what the agent may do next.
 
-<table>
-<tr><td>
+![RetifyOS Control showing the Robinhood Chain reader and a sample Solana overview](docs/media/console.gif)
 
-**Contents** — [Why RetifyOS Exists](#why-RetifyOS-exists) · [Overview](#overview) · [Architecture](#architecture) · [Core Concepts](#core-concepts) · [Features](#features) · [Installation](#installation) · [Configuration](#configuration) · [Usage](#usage) · [Production Trading](#production-trading) · [Operator Console](#operator-console) · [Telegram](#telegram) · [Durable Workers](#durable-workers) · [Security Boundary](#the-security-boundary) · [Development](#development) · [Project Structure](#project-structure) · [Roadmap](#roadmap) · [Philosophy](#philosophy) · [License](#license)
+The public console uses **sample Solana positions**. The Networks view queries **public Robinhood Chain data** on demand. The images above are snapshots, not current market data. [Solana screenshot](docs/media/rh-overview.jpg) · [Robinhood screenshot](docs/media/rh-network.jpg)
 
-</td></tr>
-</table>
+## Choose a network
+
+| Network | What you can do | Execution |
+| --- | --- | --- |
+| [Solana](docs/TRADING.md) | Review quotes, simulations, policy checks and approvals | Live submission requires explicit configuration and a separate signer |
+| [Robinhood Chain](docs/ROBINHOOD.md) | Read ETH balances, blocks, gas prices, token indicators and transaction receipts | Read-only on mainnet and testnet |
+
+Try **Networks → Testnet → Check network** without a wallet. To enable the agent tool on a local server, set `ROBINHOOD_NETWORK=testnet` before starting it. The default is `off`. The Solana setting `NETWORK` is independent.
+
+## Choose a deployment
+
+| | Self-hosted | Retify Cloud |
+| --- | --- | --- |
+| Availability | Available now | Preorder only |
+| Price | MIT license, no software fee | From $29/month, $0 due at reservation |
+| Operations | You run the server and manage updates | Hosted runtime and monitoring planned |
+| Start | [Install locally](#installation) | [Reserve](https://retifyos.org/pricing/#cloud) · [Track order](https://retifyos.org/pricing/#track) |
+
+[Compare plans](docs/CLOUD.md) · [Architecture](#architecture) · [Configuration](#configuration) · [Console](#operator-console) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
+
+## Preview with Docker
+
+From a trusted checkout, run the following command with Docker Compose v2 and a POSIX shell.
+
+```sh
+sh preview.sh
+```
+
+Open [the local console](http://127.0.0.1:8787/) and sign in with the temporary token printed in your terminal. Keep it private. The preview starts a read-only service, with Robinhood testnet enabled and no signer. Stop it with `RETIFY_PREVIEW_TOKEN=unused docker compose -f compose.preview.yaml down`. The preview volume persists. Running the script again rotates the token. The separate production Compose configuration is documented in the [runbook](docs/TRADING.md).
 
 > **Important — Live trading.** RetifyOS supports funded Solana mainnet-beta execution through an isolated, policy-constrained signer. Live mode is triple-opt-in and is not safe by default: verify the build, audit the signer policy and every program ID it allows, use a dedicated minimally funded wallet, and follow the [trading runbook](docs/TRADING.md). Passing tests is not a security audit.
-
-**Production quickstart:** verify the clone, run `npm run setup:trading -- --account <pubkey> --rpc <url>`, create the keystore with `npm run signer -- create`, then configure the signer, approval keys, API, and recovery loop exactly as described in the [trading runbook](docs/TRADING.md). Supported lifecycle commands include `trade quote`, `buy`/`sell`, `revoke`, `approve`/`deny`, `submit`, `status`, and `reconcile`. Delegate revokes flow through the same exact-transaction approval and isolated-signer pipeline as swaps.
 
 ---
 
@@ -161,8 +184,8 @@ RetifyOS requires **Node.js 22 or newer**.
 git clone https://github.com/RetifyOS/RetifyOS.git
 cd RetifyOS
 npm ci
-npm run verify
 npm run build
+npm run dashboard:build
 ```
 
 ---
@@ -327,6 +350,8 @@ Bind the server to localhost by default. Put it behind TLS and a trusted identit
 ---
 
 ## Production Trading
+
+**Production quickstart:** verify the clone, run `npm run setup:trading -- --account <pubkey> --rpc <url>`, create the keystore with `npm run signer -- create`, then configure the signer, approval keys, API, and recovery loop exactly as described in the [trading runbook](docs/TRADING.md). Supported lifecycle commands include `trade quote`, `buy`/`sell`, `revoke`, `approve`/`deny`, `submit`, `status`, and `reconcile`. Delegate revokes flow through the same exact-transaction approval and isolated-signer pipeline as swaps.
 
 Live trading is a separate, explicit workflow. The full procedure is in the [trading runbook](docs/TRADING.md); the essentials:
 
@@ -517,6 +542,3 @@ RetifyOS is honest about the line between what ships and what is only designed:
 ## License
 
 RetifyOS is open source under the [MIT License](LICENSE).
-
-<div align="center">
-</div>

@@ -1,7 +1,7 @@
-name: RetifyOS
+name: retifyos
 x-raos: &raos
   build: .
-  image: RetifyOS:local
+  image: retifyos:local
   restart: unless-stopped
   init: true
   read_only: true

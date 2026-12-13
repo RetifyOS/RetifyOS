@@ -1,0 +1,20 @@
+name: retifyos-preview
+services:
+  console:
+    build: .
+    image: retifyos:preview
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports: ["127.0.0.1:8787:8787"]
+    environment:
+      NETWORK: testnet
+      EXECUTION_MODE: read-only
+      ROBINHOOD_NETWORK: testnet
+      API_BEARER_TOKEN: "${RETIFY_PREVIEW_TOKEN:?Use sh preview.sh}"
+      API_SCOPES: agent:read,tool:read,tool:invoke
+    volumes:
+      - preview-data:/var/lib/raos
+    tmpfs: [/tmp]
+volumes:
+  preview-data:
